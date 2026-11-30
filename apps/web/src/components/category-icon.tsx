@@ -5,13 +5,13 @@ const categoryIconVariants = tv({
   base: 'size-10 rounded-lg flex items-center justify-center',
   variants: {
     color: {
-      'green-base': 'bg-green-light text-green-base',
-      'blue-base': 'bg-blue-light text-blue-base',
-      'purple-base': 'bg-purple-light text-purple-base',
-      'pink-base': 'bg-pink-light text-pink-base',
-      'red-base': 'bg-red-light text-red-base',
-      'orange-base': 'bg-orange-light text-orange-base',
-      'yellow-base': 'bg-yellow-light text-yellow-base',
+      'green-base': 'bg-tag-green-bg text-tag-green-icon',
+      'blue-base': 'bg-tag-blue-bg text-tag-blue-icon',
+      'purple-base': 'bg-tag-purple-bg text-tag-purple-icon',
+      'pink-base': 'bg-tag-pink-bg text-tag-pink-icon',
+      'red-base': 'bg-tag-red-bg text-tag-red-icon',
+      'orange-base': 'bg-tag-orange-bg text-tag-orange-icon',
+      'yellow-base': 'bg-tag-yellow-bg text-tag-yellow-icon',
     },
   },
 });

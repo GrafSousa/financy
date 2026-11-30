@@ -68,7 +68,7 @@ export function CreateCategoryDialog() {
   return (
     <Dialog.Root open={open} onOpenChange={handleOpenChange}>
       <Dialog.Trigger className='w-fit px-3 py-2 text-sm leading-5 font-medium'>
-        <Plus width={16} height={16} className='text-gray-100' />
+        <Plus width={16} height={16} className='text-accent-text' />
         Nova categoria
       </Dialog.Trigger>
 
@@ -98,7 +98,7 @@ export function CreateCategoryDialog() {
               />
             </Input.Content>
             {errors.name && (
-              <Input.HelperText className='text-feedback-danger'>
+              <Input.HelperText className='text-danger'>
                 Campo obrigatório
               </Input.HelperText>
             )}
@@ -126,7 +126,7 @@ export function CreateCategoryDialog() {
                   onBlur={field.onBlur}
                 />
                 {errors.icon && (
-                  <span className='mt-2 text-feedback-danger text-xs leading-4'>
+                  <span className='mt-2 text-danger text-xs leading-4'>
                     Campo obrigatório
                   </span>
                 )}
@@ -146,7 +146,7 @@ export function CreateCategoryDialog() {
                   onBlur={field.onBlur}
                 />
                 {errors.color && (
-                  <span className='mt-2 text-feedback-danger text-xs leading-4'>
+                  <span className='mt-2 text-danger text-xs leading-4'>
                     Campo obrigatório
                   </span>
                 )}

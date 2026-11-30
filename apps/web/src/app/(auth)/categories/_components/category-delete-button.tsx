@@ -42,7 +42,7 @@ export function CategoryDeleteButton({
   return (
     <IconButton
       icon={Trash}
-      className='text-feedback-danger  focus-within:ring-feedback-danger/70'
+      className='text-danger  focus-within:ring-danger/70'
       onClick={handleDeleteCategory}
     />
   );

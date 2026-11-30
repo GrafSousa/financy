@@ -114,7 +114,7 @@ export function EditCategoryDialog({ category }: EditCategoryDialogProps) {
               />
             </Input.Content>
             {errors.name && (
-              <Input.HelperText className='text-feedback-danger'>
+              <Input.HelperText className='text-danger'>
                 Campo obrigatório
               </Input.HelperText>
             )}
@@ -142,7 +142,7 @@ export function EditCategoryDialog({ category }: EditCategoryDialogProps) {
                   onBlur={field.onBlur}
                 />
                 {errors.icon && (
-                  <span className='mt-2 text-feedback-danger text-xs leading-4'>
+                  <span className='mt-2 text-danger text-xs leading-4'>
                     Campo obrigatório
                   </span>
                 )}
@@ -162,7 +162,7 @@ export function EditCategoryDialog({ category }: EditCategoryDialogProps) {
                   onBlur={field.onBlur}
                 />
                 {errors.color && (
-                  <span className='mt-2 text-feedback-danger text-xs leading-4'>
+                  <span className='mt-2 text-danger text-xs leading-4'>
                     Campo obrigatório
                   </span>
                 )}

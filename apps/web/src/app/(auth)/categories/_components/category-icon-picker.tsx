@@ -117,7 +117,7 @@ export function CategoryIconPicker({ className, ...rest }: RadioGroupProps) {
     <div className='flex flex-col gap-2'>
       <span
         id={labelId}
-        className='leading-5 text-gray-700 text-sm font-medium'
+        className='leading-5 text-text text-sm font-medium'
       >
         Ícone
       </span>
@@ -133,13 +133,13 @@ export function CategoryIconPicker({ className, ...rest }: RadioGroupProps) {
             className='
             flex size-10.5 shrink-0 cursor-pointer
             items-center justify-center rounded-lg
-            border border-gray-300
-            hover:bg-gray-200
+            border border-border
+            hover:bg-hair
             focus-visible:outline-2
             focus-visible:outline-offset-2
-            focus-visible:outline-brand-base
-            data-checked:border-brand-base
-            data-checked:bg-brand-base/10
+            focus-visible:outline-accent
+            data-checked:border-accent
+            data-checked:bg-accent/10
             data-disabled:cursor-not-allowed
             data-disabled:opacity-50
           '

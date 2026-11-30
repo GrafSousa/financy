@@ -62,7 +62,7 @@ export function SignInForm() {
         </Input.Content>
 
         {errors.email && (
-          <Input.HelperText className='text-feedback-danger'>
+          <Input.HelperText className='text-danger'>
             Campo obrigatório
           </Input.HelperText>
         )}
@@ -84,7 +84,7 @@ export function SignInForm() {
           <Input.Suffix>
             <button
               type='button'
-              className='px-1 py-1 rounded-lg outline-none flex items-center justify-center cursor-pointer focus:ring-2 focus:ring-brand-dark/70'
+              className='px-1 py-1 rounded-lg outline-none flex items-center justify-center cursor-pointer focus:ring-2 focus:ring-focus-ring'
               onClick={() => setShowPassword((state) => !state)}
             >
               {showPassword ? <Eye size={16} /> : <EyeClosed size={16} />}
@@ -93,7 +93,7 @@ export function SignInForm() {
         </Input.Content>
 
         {errors.password && (
-          <Input.HelperText className='text-feedback-danger'>
+          <Input.HelperText className='text-danger'>
             A senha deve ter no mínimo 8 caracteres
           </Input.HelperText>
         )}

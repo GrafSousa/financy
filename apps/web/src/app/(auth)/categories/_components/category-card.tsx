@@ -25,10 +25,10 @@ export function CategoryCard(props: Props) {
       </div>
 
       <div className='flex flex-col mb-6.5'>
-        <span className='text-base font-semibold leading-6 text-gray-800 capitalize truncate'>
+        <span className='text-base font-semibold leading-6 text-text capitalize truncate'>
           {category.name}
         </span>
-        <span className='h-5 truncate text-gray-600 font-medium text-sm leading-5 capitalize'>
+        <span className='h-5 truncate text-muted font-medium text-sm leading-5 capitalize'>
           {category?.description}
         </span>
       </div>
@@ -36,7 +36,7 @@ export function CategoryCard(props: Props) {
       <div className='flex flex-row items-center justify-between gap-3'>
         <Tag title={category.name} color={category.color} className='min-w-0' />
 
-        <span className='shrink-0 whitespace-nowrap leading-5 text-gray-600 text-sm font-medium'>
+        <span className='shrink-0 whitespace-nowrap leading-5 text-muted text-sm font-medium'>
           12 items
         </span>
       </div>

@@ -1,63 +1,301 @@
 @import 'tailwindcss';
 
+/*
+ * Design tokens for the two visual versions (Lúdica = light, Sóbria = dark).
+ * Source: the design handoff (Tokens section). Both themes share the same names; only values change.
+ *
+ * - <html data-theme='ludica' | 'sobria'> forces a theme (set by the root layout from the theme cookie).
+ * - Without data-theme, the theme follows prefers-color-scheme ("Automático": light → Lúdica, dark → Sóbria).
+ *
+ * Colors use light-dark(<lúdica>, <sóbria>), so each color is written once and follows color-scheme.
+ * Tokens that are not colors (radius, fonts, shadows) need their own blocks.
+ */
+
 :root {
+  color-scheme: light dark;
+
+  /* Surfaces and text */
+  --bg: light-dark(#f8f9fa, #0a0e0c);
+  --surface: light-dark(#ffffff, #111714);
+  --surface-2: light-dark(#ffffff, #0d1210); /* field background */
+  --hair: light-dark(#e5e7eb, rgb(255 255 255 / 0.08)); /* dividers, card border */
+  --border: light-dark(#8c939d, #5e6863); /* field border, 3:1 */
+  --text: light-dark(#111827, #e9efeb);
+  --muted: light-dark(#4b5563, #9aa6a0);
+  --placeholder: light-dark(#6b7280, #8a948f);
+
+  /* Actions */
+  --accent: light-dark(#1f6f43, #3ddc97);
+  --accent-text: light-dark(#ffffff, #04110a);
+  --danger: light-dark(#dc2626, #f87171);
+  --danger-bg: light-dark(#fee2e2, rgb(248 113 113 / 0.1));
+  --danger-text: light-dark(#ffffff, #1a0505); /* text on the danger button */
+  --overlay: light-dark(rgb(17 24 39 / 0.38), rgb(3 6 5 / 0.72));
+
+  /* Feedback */
+  --warn-bg: light-dark(#fefce8, rgb(250 204 21 / 0.08));
+  --warn-icon: light-dark(#854d0e, #facc15);
+  --ok-bg: light-dark(#f0fdf4, rgb(61 220 151 / 0.1));
+  --ok-text: light-dark(#15803d, #86efac);
+  --toast-bg: light-dark(#111827, #e9efeb);
+  --toast-text: light-dark(#ffffff, #0a0e0c);
+  --toast-action: light-dark(#4ade80, #1f6f43);
+
+  /* Loading and focus */
+  --skeleton: light-dark(#eef0f2, #18201c);
+  --skeleton-hi: light-dark(#f8f9fa, #222c27);
+  --focus-ring: light-dark(rgb(31 111 67 / 0.18), rgb(61 220 151 / 0.25));
+
+  /* Category tags */
+  --tag-blue-bg: light-dark(#dbeafe, rgb(59 130 246 / 0.16));
+  --tag-blue-text: light-dark(#1d4ed8, #93c5fd);
+  --tag-blue-icon: light-dark(#2563eb, #60a5fa);
+  --tag-purple-bg: light-dark(#f3e8ff, rgb(168 85 247 / 0.16));
+  --tag-purple-text: light-dark(#7e22ce, #d8b4fe);
+  --tag-purple-icon: light-dark(#9333ea, #c084fc);
+  --tag-orange-bg: light-dark(#ffedd5, rgb(249 115 22 / 0.16));
+  --tag-orange-text: light-dark(#c2410c, #fdba74);
+  --tag-orange-icon: light-dark(#ea580c, #fb923c);
+  --tag-green-bg: light-dark(#e0fae9, rgb(61 220 151 / 0.14));
+  --tag-green-text: light-dark(#15803d, #86efac);
+  --tag-green-icon: light-dark(#15803d, #3ddc97);
+  --tag-yellow-bg: light-dark(#f7f3ca, rgb(250 204 21 / 0.14));
+  --tag-yellow-text: light-dark(#854d0e, #fde68a);
+  --tag-yellow-icon: light-dark(#a16207, #facc15);
+  --tag-pink-bg: light-dark(#fce7f3, rgb(236 72 153 / 0.16));
+  --tag-pink-text: light-dark(#be185d, #f9a8d4);
+  --tag-pink-icon: light-dark(#db2777, #f472b6);
+  --tag-red-bg: light-dark(#fee2e2, rgb(248 113 113 / 0.14));
+  --tag-red-text: light-dark(#b91c1c, #fca5a5);
+  --tag-red-icon: light-dark(#dc2626, #f87171);
+
+  /* Not themed */
+  --radius-pill: 999px;
+  --font-sans: var(--font-inter-sans-next), system-ui, sans-serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --touch-min: 44px;
+}
+
+/* Lúdica values for the tokens that are not colors (also the default). */
+:root,
+[data-theme='ludica'] {
+  --radius-card: 24px;
+  --radius-field: 12px;
+  --radius-button: 14px;
+  --font-num: var(--font-sans);
+  --shadow-card: 0 10px 30px rgb(17 24 39 / 0.05);
+  --shadow-primary: 0 4px 0 #124b2b;
+}
+
+[data-theme='ludica'] {
+  color-scheme: light;
+}
+
+[data-theme='sobria'] {
+  color-scheme: dark;
+  --radius-card: 16px;
+  --radius-field: 10px;
+  --radius-button: 10px;
+  --font-num: var(--font-geist-mono-next), ui-monospace, monospace;
+  --shadow-card: none;
+  --shadow-primary:
+    0 0 0 1px rgb(61 220 151 / 0.4), 0 8px 24px rgb(61 220 151 / 0.25);
+}
+
+/* "Automático" with a dark system theme: same non-color values as Sóbria. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --radius-card: 16px;
+    --radius-field: 10px;
+    --radius-button: 10px;
+    --font-num: var(--font-geist-mono-next), ui-monospace, monospace;
+    --shadow-card: none;
+    --shadow-primary:
+      0 0 0 1px rgb(61 220 151 / 0.4), 0 8px 24px rgb(61 220 151 / 0.25);
+  }
+}
+
+/* Tailwind utilities (bg-surface, text-muted, border-hair, rounded-card, font-num, ...). */
+@theme inline {
+  --color-*: initial;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-hair: var(--hair);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-placeholder: var(--placeholder);
+  --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+  --color-danger: var(--danger);
+  --color-danger-bg: var(--danger-bg);
+  --color-danger-text: var(--danger-text);
+  --color-overlay: var(--overlay);
+  --color-warn-bg: var(--warn-bg);
+  --color-warn-icon: var(--warn-icon);
+  --color-ok-bg: var(--ok-bg);
+  --color-ok-text: var(--ok-text);
+  --color-toast-bg: var(--toast-bg);
+  --color-toast-text: var(--toast-text);
+  --color-toast-action: var(--toast-action);
+  --color-skeleton: var(--skeleton);
+  --color-skeleton-hi: var(--skeleton-hi);
+  --color-focus-ring: var(--focus-ring);
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --color-tag-blue-bg: var(--tag-blue-bg);
+  --color-tag-blue-text: var(--tag-blue-text);
+  --color-tag-blue-icon: var(--tag-blue-icon);
+  --color-tag-purple-bg: var(--tag-purple-bg);
+  --color-tag-purple-text: var(--tag-purple-text);
+  --color-tag-purple-icon: var(--tag-purple-icon);
+  --color-tag-orange-bg: var(--tag-orange-bg);
+  --color-tag-orange-text: var(--tag-orange-text);
+  --color-tag-orange-icon: var(--tag-orange-icon);
+  --color-tag-green-bg: var(--tag-green-bg);
+  --color-tag-green-text: var(--tag-green-text);
+  --color-tag-green-icon: var(--tag-green-icon);
+  --color-tag-yellow-bg: var(--tag-yellow-bg);
+  --color-tag-yellow-text: var(--tag-yellow-text);
+  --color-tag-yellow-icon: var(--tag-yellow-icon);
+  --color-tag-pink-bg: var(--tag-pink-bg);
+  --color-tag-pink-text: var(--tag-pink-text);
+  --color-tag-pink-icon: var(--tag-pink-icon);
+  --color-tag-red-bg: var(--tag-red-bg);
+  --color-tag-red-text: var(--tag-red-text);
+  --color-tag-red-icon: var(--tag-red-icon);
+
+  --radius-card: var(--radius-card);
+  --radius-field: var(--radius-field);
+  --radius-button: var(--radius-button);
+  --radius-pill: var(--radius-pill);
+
+  --font-sans: var(--font-sans);
+  --font-num: var(--font-num);
+
+  --shadow-card: var(--shadow-card);
+  --shadow-primary: var(--shadow-primary);
+
+  --spacing-touch: var(--touch-min);
 }
 
 @theme {
-  --color-*: initial;
-
-  --color-brand-dark: #124b2b;
-  --color-brand-base: #1f6f43;
-
-  --color-gray-100: #f8f9fa;
-  --color-gray-200: #e5e7eb;
-  --color-gray-300: #d1d5db;
-  --color-gray-400: #9ca3af;
-  --color-gray-500: #6b7280;
-  --color-gray-600: #4b5563;
-  --color-gray-700: #374151;
-  --color-gray-800: #111827;
-
-  --color-black: #000000;
-  --color-white: #ffffff;
-
-  --color-feedback-danger: #ef4444;
-  --color-feedback-success: #19ad70;
-
-  --color-blue-dark: #1d4ed8;
-  --color-blue-base: #2563eb;
-  --color-blue-light: #dbeafe;
-
-  --color-purple-dark: #7e22ce;
-  --color-purple-base: #9333ea;
-  --color-purple-light: #f3e8ff;
-
-  --color-pink-dark: #be185d;
-  --color-pink-base: #db2777;
-  --color-pink-light: #fce7f3;
-
-  --color-red-dark: #b91c1c;
-  --color-red-base: #dc2626;
-  --color-red-light: #fee2e2;
-
-  --color-orange-dark: #c2410c;
-  --color-orange-base: #ea580c;
-  --color-orange-light: #ffedd5;
-
-  --color-yellow-dark: #a16207;
-  --color-yellow-base: #ca8a04;
-  --color-yellow-light: #f7f3ca;
-
-  --color-green-dark: #15803d;
-  --color-green-base: #16a34a;
-  --color-green-light: #e0fae9;
-
   --grid-template-columns-app: repeat(12, 1fr);
-}
 
-@theme inline {
-  --font-sans: var(--font-inter-sans-next), 'sans-serif';
+  /* Motion (handoff: Movimento). */
+  --animate-rise: rise 550ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-pop: pop 300ms cubic-bezier(0.2, 0.8, 0.3, 1.3) both;
+  --animate-sheet: sheet 380ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-toastin: toastin 300ms cubic-bezier(0.2, 0.8, 0.3, 1.2) both;
+  --animate-rowin: rowin 350ms ease both;
+  --animate-shimmer: shimmer 1.4s linear infinite;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: translateY(6px) scale(0.9);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes sheet {
+    from {
+      transform: translateY(100%);
+    }
+    to {
+      transform: none;
+    }
+  }
+  @keyframes toastin {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes rowin {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes shimmer {
+    from {
+      background-position: 200% 0;
+    }
+    to {
+      background-position: -200% 0;
+    }
+  }
 }
 
 body {
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+/* Sóbria "live" background: green glow at the top-left and a 22px dot grid. */
+[data-theme='sobria'] body {
+  background-image:
+    radial-gradient(
+      900px 520px at 0% 0%,
+      rgb(31 111 67 / 0.22),
+      transparent 60%
+    ),
+    radial-gradient(rgb(255 255 255 / 0.03) 1px, transparent 1px);
+  background-size:
+    auto,
+    22px 22px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) body {
+    background-image:
+      radial-gradient(
+        900px 520px at 0% 0%,
+        rgb(31 111 67 / 0.22),
+        transparent 60%
+      ),
+      radial-gradient(rgb(255 255 255 / 0.03) 1px, transparent 1px);
+    background-size:
+      auto,
+      22px 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

@@ -6,7 +6,7 @@ import { X } from 'lucide-react';
 const dialogVariants = tv({
   slots: {
     backdrop: [
-      'fixed inset-0 bg-black opacity-20 transition-opacity duration-150',
+      'fixed inset-0 bg-overlay transition-opacity duration-150',
       'data-starting-style:opacity-0 data-ending-style:opacity-0',
       'supports-[-webkit-touch-callout:none]:absolute',
     ],
@@ -16,18 +16,18 @@ const dialogVariants = tv({
     ],
     popup: [
       'relative flex w-[min(40rem,calc(100vw-2rem))] max-h-full max-w-full',
-      'p-6 min-h-0 flex-col bg-white',
-      'border border-gray-200 rounded-xl shadow-[0.25rem_0.25rem_0] shadow-black/12',
+      'p-6 min-h-0 flex-col bg-surface',
+      'border border-hair rounded-card shadow-card',
       'transition-[scale,opacity] duration-100 ease-out',
       'data-starting-style:scale-[0.98] data-starting-style:opacity-0',
       'data-ending-style:scale-[0.98] data-ending-style:opacity-0',
     ],
-    title: 'font-semibold text-base leading-6 text-gray-800',
-    description: 'font-normal text-sm leading-5 text-gray-600',
+    title: 'font-semibold text-base leading-6 text-text',
+    description: 'font-normal text-sm leading-5 text-muted',
     close: [
-      'text-gray-700 border rounded-lg border-gray-300 p-2 outline-none',
-      'cursor-pointer hover:bg-gray-200 focus-within:ring-2 transition-all',
-      'focus-within:ring-gray-400/20',
+      'text-text border rounded-lg border-border p-2 outline-none',
+      'cursor-pointer hover:bg-hair focus-within:ring-2 transition-all',
+      'focus-within:ring-focus-ring',
     ],
   },
 });

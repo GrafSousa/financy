@@ -9,37 +9,37 @@ import {
 const colors = [
   {
     value: 'green-base',
-    bg: 'bg-green-base',
+    bg: 'bg-tag-green-icon',
     label: 'Verde',
   },
   {
     value: 'blue-base',
-    bg: 'bg-blue-base',
+    bg: 'bg-tag-blue-icon',
     label: 'Azul',
   },
   {
     value: 'purple-base',
-    bg: 'bg-purple-base',
+    bg: 'bg-tag-purple-icon',
     label: 'Roxo',
   },
   {
     value: 'pink-base',
-    bg: 'bg-pink-base',
+    bg: 'bg-tag-pink-icon',
     label: 'Rosa',
   },
   {
     value: 'red-base',
-    bg: 'bg-red-base',
+    bg: 'bg-tag-red-icon',
     label: 'Vermelho',
   },
   {
     value: 'orange-base',
-    bg: 'bg-orange-base',
+    bg: 'bg-tag-orange-icon',
     label: 'Laranja',
   },
   {
     value: 'yellow-base',
-    bg: 'bg-yellow-base',
+    bg: 'bg-tag-yellow-icon',
     label: 'Amarelo',
   },
 ];
@@ -51,7 +51,7 @@ export function CategoryColorPicker({ className, ...rest }: RadioGroupProps) {
     <div className='flex flex-col gap-2'>
       <span
         id={labelId}
-        className='leading-5 text-gray-700 text-sm font-medium'
+        className='leading-5 text-text text-sm font-medium'
       >
         Cor
       </span>
@@ -68,13 +68,13 @@ export function CategoryColorPicker({ className, ...rest }: RadioGroupProps) {
             className='
             flex w-12.5 h-7.5 p-1 shrink-0 cursor-pointer
             items-center justify-center rounded-lg
-            border border-gray-300
-            hover:bg-gray-200
+            border border-border
+            hover:bg-hair
             focus-visible:outline-2
             focus-visible:outline-offset-2
-            focus-visible:outline-brand-base
-            data-checked:border-brand-base
-            data-checked:bg-brand-base/10
+            focus-visible:outline-accent
+            data-checked:border-accent
+            data-checked:bg-accent/10
             data-disabled:cursor-not-allowed
             data-disabled:opacity-50
           '

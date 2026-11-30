@@ -6,8 +6,8 @@ const navLinkVariants = tv({
   base: 'leading-5',
   variants: {
     variant: {
-      default: 'font-medium text-sm text-gray-600',
-      active: 'font-semibold text-brand-base',
+      default: 'font-medium text-sm text-muted',
+      active: 'font-semibold text-accent',
     },
   },
   defaultVariants: {
