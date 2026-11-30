@@ -7,13 +7,13 @@ const tagVariants = tv({
   ],
   variants: {
     color: {
-      'green-base': 'bg-green-light text-green-base',
-      'blue-base': 'bg-blue-light text-blue-base',
-      'purple-base': 'bg-purple-light text-purple-base',
-      'pink-base': 'bg-pink-light text-pink-base',
-      'red-base': 'bg-red-light text-red-base',
-      'orange-base': 'bg-orange-light text-orange-base',
-      'yellow-base': 'bg-yellow-light text-yellow-base',
+      'green-base': 'bg-tag-green-bg text-tag-green-text',
+      'blue-base': 'bg-tag-blue-bg text-tag-blue-text',
+      'purple-base': 'bg-tag-purple-bg text-tag-purple-text',
+      'pink-base': 'bg-tag-pink-bg text-tag-pink-text',
+      'red-base': 'bg-tag-red-bg text-tag-red-text',
+      'orange-base': 'bg-tag-orange-bg text-tag-orange-text',
+      'yellow-base': 'bg-tag-yellow-bg text-tag-yellow-text',
     },
   },
 });

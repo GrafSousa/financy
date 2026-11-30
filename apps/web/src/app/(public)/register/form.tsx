@@ -67,7 +67,7 @@ export function RegisterForm() {
           />
         </Input.Content>
         {errors.name && (
-          <Input.HelperText className='text-feedback-danger'>
+          <Input.HelperText className='text-danger'>
             Campo obrigatório
           </Input.HelperText>
         )}
@@ -85,7 +85,7 @@ export function RegisterForm() {
           />
         </Input.Content>
         {errors.email && (
-          <Input.HelperText className='text-feedback-danger'>
+          <Input.HelperText className='text-danger'>
             Campo obrigatório
           </Input.HelperText>
         )}
@@ -103,7 +103,7 @@ export function RegisterForm() {
             {...register('password')}
           />
           <Input.Suffix
-            className='cursor-pointer transition-all p-1 rounded-full hover:bg-gray-200/50  '
+            className='cursor-pointer transition-all p-1 rounded-full hover:bg-hair  '
             onClick={() => setShowPassword(!showPassword)}
           >
             {showPassword ? <Eye size={16} /> : <EyeClosed size={16} />}
@@ -111,7 +111,7 @@ export function RegisterForm() {
         </Input.Content>
 
         {errors.password && (
-          <Input.HelperText className='text-feedback-danger'>
+          <Input.HelperText className='text-danger'>
             A senha deve ter no mínimo 8 caracteres
           </Input.HelperText>
         )}

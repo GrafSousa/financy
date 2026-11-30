@@ -1,7 +1,7 @@
 function PanelRoot({ className, ...props }: React.ComponentProps<'section'>) {
   return (
     <section
-      className={`flex flex-col border border-gray-200 rounded-xl bg-white ${className}`}
+      className={`flex flex-col border border-hair rounded-card shadow-card bg-surface ${className}`}
       {...props}
     />
   );
@@ -10,7 +10,7 @@ function PanelRoot({ className, ...props }: React.ComponentProps<'section'>) {
 function PanelHeader({ className, ...props }: React.ComponentProps<'header'>) {
   return (
     <header
-      className={`w-full p-6 inline-flex justify-between items-center border-b border-gray-200 ${className}`}
+      className={`w-full p-6 inline-flex justify-between items-center border-b border-hair ${className}`}
       {...props}
     />
   );

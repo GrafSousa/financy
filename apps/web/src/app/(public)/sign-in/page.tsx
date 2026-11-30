@@ -16,7 +16,7 @@ export default function SignInPage() {
       <SignInForm />
 
       <AuthCard.Footer>
-        <span className='text-gray-600 leading-5 font-normal text-sans text-sm'>
+        <span className='text-muted leading-5 font-normal text-sans text-sm'>
           Ainda não tem conta
         </span>
 

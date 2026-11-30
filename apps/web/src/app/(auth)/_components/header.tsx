@@ -8,7 +8,7 @@ export function Header() {
 
       <Navigation />
 
-      <div className='rounded-full bg-gray-300 size-9' />
+      <div className='rounded-full bg-skeleton size-9' />
     </header>
   );
 }

@@ -1,7 +1,7 @@
 import { tv, VariantProps } from 'tailwind-variants';
 
 const skeletonVariants = tv({
-  base: 'animate-pulse bg-gray-300 pointer-events-none',
+  base: 'animate-shimmer bg-linear-to-r from-skeleton via-skeleton-hi to-skeleton bg-size-[200%_100%] pointer-events-none',
   variants: {
     rounded: {
       sm: 'rounded-sm',

@@ -7,23 +7,22 @@ export const inputVariants = tv({
   slots: {
     root: 'flex flex-col w-full gap-2',
     content: [
-      'px-3 py-3.5 gap-3 inline-flex items-center rounded-lg border border-gray-300',
-      'shadow-sm shadow-gray-200',
+      'px-3 py-3.5 gap-3 inline-flex items-center rounded-field border border-border bg-surface-2 focus-within:border-accent focus-within:ring-3 focus-within:ring-focus-ring',
     ],
     label: [
-      'font-medium text-sm leading-5 text-gray-700',
-      'data-focused:text-brand-base data-filled:text-gray-700 data-invalid:text-feedback-danger',
+      'font-medium text-sm leading-5 text-text',
+      'data-focused:text-accent data-filled:text-text data-invalid:text-danger',
     ],
     input: [
-      'w-full text-gray-800 outline-none text-base leading-4 placeholder:text-gray-400',
+      'w-full text-text outline-none text-base leading-4 placeholder:text-placeholder',
       'disabled:cursor-not-allowed',
     ],
     prefix: [
-      'text-gray-400',
-      'data-focused:text-brand-base data-filled:text-gray-700 data-invalid:text-feedback-danger',
+      'text-placeholder',
+      'data-focused:text-accent data-filled:text-text data-invalid:text-danger',
     ],
-    suffix: 'text-gray-700',
-    helper: 'text-xs text-gray-500 leading-4',
+    suffix: 'text-text',
+    helper: 'text-xs text-muted leading-4',
   },
 });
 

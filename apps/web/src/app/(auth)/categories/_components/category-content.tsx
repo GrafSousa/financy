@@ -20,32 +20,32 @@ export function CategoryContent() {
         <Tag width={24} height={24} />
 
         <div className='flex flex-col'>
-          <span className='font-bold leading-8 text-2xl text-gray-800'>
+          <span className='font-bold leading-8 text-2xl text-text'>
             {categories.length}
           </span>
-          <span className='uppercase font-medium text-xs text-gray-500 leading-4'>
+          <span className='uppercase font-medium text-xs text-muted leading-4'>
             Total de categorias
           </span>
         </div>
       </Card>
 
       <Card className='h-26.5 gap-4 col-span-4 grid grid-cols-[max-content_1fr] align-top'>
-        <ArrowUpDown width={24} height={24} className='text-purple-base' />
+        <ArrowUpDown width={24} height={24} className='text-tag-purple-icon' />
 
         <div className='flex flex-col'>
-          <span className='font-bold leading-8 text-2xl text-gray-800'>0</span>
-          <span className='uppercase font-medium text-xs text-gray-500 leading-4'>
+          <span className='font-bold leading-8 text-2xl text-text'>0</span>
+          <span className='uppercase font-medium text-xs text-muted leading-4'>
             Total de transações
           </span>
         </div>
       </Card>
 
       <Card className='h-26.5 gap-4 col-span-4 grid grid-cols-[max-content_1fr] align-top'>
-        <Utensils width={24} height={24} className='text-blue-base' />
+        <Utensils width={24} height={24} className='text-tag-blue-icon' />
 
         <div className='flex flex-col'>
-          <span className='font-bold leading-8 text-2xl text-gray-800'>0</span>
-          <span className='uppercase font-medium text-xs text-gray-500 leading-4'>
+          <span className='font-bold leading-8 text-2xl text-text'>0</span>
+          <span className='uppercase font-medium text-xs text-muted leading-4'>
             Categoria mais utilizada
           </span>
         </div>
