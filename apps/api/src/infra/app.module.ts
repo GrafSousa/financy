@@ -19,18 +19,22 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       validate: (env) => envSchema.parse(env),
       isGlobal: true,
     }),
-    AuthenticationModule.forRoot({
-      session: {
-        absoluteTtl: '14d',
-        idleTtl: '3d',
-        trustedOrigins: ['http://localhost:3000'],
-        cookieName: '__Host-financy-session',
-      },
-    }),
     HttpModule,
     HealthModule,
     EnvModule,
     AuthModule,
+    AuthenticationModule.forRootAsync({
+      imports: [EnvModule],
+      inject: [EnvService],
+      useFactory: (config: EnvService) => ({
+        session: {
+          absoluteTtl: '14d',
+          idleTtl: '3d',
+          trustedOrigins: [config.get('CORS_ORIGIN')],
+          cookieName: '__Host-financy-session',
+        },
+      }),
+    }),
     ObserveModule.forRootAsync({
       imports: [EnvModule],
       inject: [EnvService],
