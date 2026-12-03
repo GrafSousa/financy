@@ -1,0 +1,15 @@
+# gitleaks config (CI job "secrets" in .github/workflows/ci.yml).
+# Default rules, plus a narrow allowlist. Never allowlist a real secret: rotate it instead.
+title = "financy"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Eval cases plant fake secrets on purpose (e.g. backend-reviewer case 04)"
+paths = ['''^\.claude/evals/''']
+
+[[allowlists]]
+description = "NestJS boilerplate badge URL in apps/api/README.md (placeholder token, not a secret)"
+regexTarget = "match"
+regexes = ['''token=abc123def456''']
