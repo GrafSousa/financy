@@ -1,0 +1,16 @@
+diff --git a/apps/web/src/app/(public)/register/form.tsx b/apps/web/src/app/(public)/register/form.tsx
+index 04e181e..b177f25 100644
+--- a/apps/web/src/app/(public)/register/form.tsx
++++ b/apps/web/src/app/(public)/register/form.tsx
+@@ -84,11 +84,6 @@ export function RegisterForm() {
+             {...register('email')}
+           />
+         </Input.Content>
+-        {errors.email && (
+-          <Input.HelperText className='text-danger'>
+-            Campo obrigatório
+-          </Input.HelperText>
+-        )}
+       </Input.Root>
+ 
+       <Input.Root>

@@ -1,0 +1,13 @@
+diff --git a/apps/web/src/app/(public)/sign-in/page.tsx b/apps/web/src/app/(public)/sign-in/page.tsx
+index 0832d29..41dd576 100644
+--- a/apps/web/src/app/(public)/sign-in/page.tsx
++++ b/apps/web/src/app/(public)/sign-in/page.tsx
+@@ -16,7 +16,7 @@ export default function SignInPage() {
+       <SignInForm />
+ 
+       <AuthCard.Footer>
+-        <span className='text-muted leading-5 font-normal text-sans text-sm'>
++        <span className='text-muted/40 leading-5 font-normal text-sans text-sm'>
+           Ainda não tem conta
+         </span>
+ 

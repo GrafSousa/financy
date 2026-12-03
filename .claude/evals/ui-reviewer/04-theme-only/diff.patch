@@ -1,0 +1,13 @@
+diff --git a/apps/web/src/app/(public)/sign-in/page.tsx b/apps/web/src/app/(public)/sign-in/page.tsx
+index 0832d29..5710eff 100644
+--- a/apps/web/src/app/(public)/sign-in/page.tsx
++++ b/apps/web/src/app/(public)/sign-in/page.tsx
+@@ -24,7 +24,7 @@ export default function SignInPage() {
+           href='/register'
+           className={buttonVariants({
+             variant: 'outline',
+-            className: 'col-span-4',
++            className: 'col-span-4 [[data-theme=sobria]_&]:hidden',
+           })}
+         >
+           <UserRoundPlus />

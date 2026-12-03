@@ -1,0 +1,12 @@
+diff --git a/apps/web/src/app/(public)/sign-in/form.tsx b/apps/web/src/app/(public)/sign-in/form.tsx
+index 25d494f..451517b 100644
+--- a/apps/web/src/app/(public)/sign-in/form.tsx
++++ b/apps/web/src/app/(public)/sign-in/form.tsx
+@@ -84,6 +84,7 @@ export function SignInForm() {
+           <Input.Suffix>
+             <button
+               type='button'
++              aria-label={showPassword ? 'Ocultar senha' : 'Mostrar senha'}
+               className='px-1 py-1 rounded-lg outline-none flex items-center justify-center cursor-pointer focus:ring-2 focus:ring-focus-ring'
+               onClick={() => setShowPassword((state) => !state)}
+             >
