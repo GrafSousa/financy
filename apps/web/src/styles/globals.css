@@ -18,7 +18,10 @@
   --bg: light-dark(#f8f9fa, #0a0e0c);
   --surface: light-dark(#ffffff, #111714);
   --surface-2: light-dark(#ffffff, #0d1210); /* field background */
-  --hair: light-dark(#e5e7eb, rgb(255 255 255 / 0.08)); /* dividers, card border */
+  --hair: light-dark(
+    #e5e7eb,
+    rgb(255 255 255 / 0.08)
+  ); /* dividers, card border */
   --border: light-dark(#8c939d, #5e6863); /* field border, 3:1 */
   --text: light-dark(#111827, #e9efeb);
   --muted: light-dark(#4b5563, #9aa6a0);
@@ -189,7 +192,18 @@
 }
 
 @theme {
-  --grid-template-columns-app: repeat(12, 1fr);
+  --grid-template-columns-app: repeat(12, minmax(0, 1fr));
+  --grid-template-columns-icon: max-content 1fr;
+  --grid-template-rows-page: max-content max-content 1fr;
+
+  /* Mobile type (handoff: Tipografia). */
+  --text-label: 11px; /* bottom nav labels, KPI labels */
+  --text-label--line-height: 16px;
+  --text-title-sm: 22px; /* page title on mobile */
+  --text-title-sm--line-height: 32px;
+
+  /* Mobile bottom nav (handoff: Layout, < 768 px). */
+  --spacing-bottom-nav: 72px;
 
   /* Motion (handoff: Movimento). */
   --animate-rise: rise 550ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
@@ -298,4 +312,16 @@ body {
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* iPhone home indicator area under the fixed bottom nav. */
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Page bottom padding on mobile: room for the fixed bottom nav. */
+@utility pb-bottom-nav {
+  padding-bottom: calc(
+    var(--spacing-bottom-nav) + var(--space-6) + env(safe-area-inset-bottom)
+  );
 }
