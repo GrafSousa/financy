@@ -13,7 +13,7 @@ export function CategoryCard(props: Props) {
   const { category } = props;
 
   return (
-    <Card className='col-span-3 flex flex-col gap-5 min-h-56.5 justify-between'>
+    <Card className='flex flex-col gap-5 p-4 justify-between md:col-span-3 md:min-h-56.5 md:p-6'>
       <div className='flex flex-row items-center justify-between'>
         <CategoryIcon name={category.icon} color={category.color} />
 

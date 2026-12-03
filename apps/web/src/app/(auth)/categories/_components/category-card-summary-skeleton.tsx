@@ -1,9 +1,15 @@
 import { Card } from '@/components/card';
 import { Skeleton } from '@/components/skeleton';
 
-export function CategoryCardSummarySkeleton() {
+interface Props {
+  className?: string;
+}
+
+export function CategoryCardSummarySkeleton({ className }: Props) {
   return (
-    <Card className='h-26.5 gap-4 col-span-4 grid grid-cols-[max-content_1fr] align-top'>
+    <Card
+      className={`col-span-6 min-w-0 gap-3.5 p-3.5 grid grid-cols-icon items-start md:col-span-4 md:gap-4 md:p-6 md:h-26.5 ${className ?? ''}`}
+    >
       <Skeleton className='size-6' />
 
       <div className='flex flex-col gap-2'>

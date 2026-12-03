@@ -3,13 +3,13 @@ import { CreateCategoryDialog } from './_components/create-category-dialog';
 
 export default function CategoriesPage() {
   return (
-    <div className='flex-1 gap-6 grid grid-cols-app grid-rows-[max-content_max-content_1fr]'>
-      <div className='col-span-12 flex flex-row items-center justify-between'>
-        <div>
-          <h1 className='text-2xl text-text leading-8 font-bold'>
+    <div className='flex-1 gap-4 grid grid-cols-app grid-rows-page md:gap-6'>
+      <div className='col-span-12 flex flex-row flex-wrap items-center justify-between gap-4'>
+        <div className='min-w-0'>
+          <h1 className='text-title-sm text-text font-bold md:text-2xl'>
             Categorias
           </h1>
-          <h2 className='text-muted leading-6 text-base'>
+          <h2 className='hidden text-muted leading-6 text-base md:block'>
             Organize suas transações por categorias
           </h2>
         </div>
