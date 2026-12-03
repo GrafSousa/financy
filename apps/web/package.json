@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "test:e2e:run": "node src/tests/e2e/run-e2e.mjs",
+    "ui:capture": "node src/tests/e2e/run-e2e.mjs --config playwright.ui-review.config.ts",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
     "test:e2e:infra:up": "docker compose --env-file src/tests/e2e/.env.e2e --file src/tests/e2e/compose.e2e.yaml --project-name financy-web-e2e up --detach --wait",
@@ -31,6 +32,7 @@
     "zod": "4.6.5"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.0",
     "@playwright/test": "1.63.0",
     "@tailwindcss/postcss": "4.3.3",
     "@types/node": "20.19.43",

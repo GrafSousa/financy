@@ -14,6 +14,7 @@
     "db:generate": "pnpm --filter @financy/api db:generate",
     "db:migrate:dev": "pnpm --filter @financy/api db:migrate:dev",
     "test:e2e:web": "pnpm --filter @financy/web test:e2e:run",
+    "ui:capture:web": "pnpm --filter @financy/web ui:capture",
     "test:unit:api": "pnpm --filter @financy/api test",
     "test:unit:api:watch": "pnpm --filter @financy/api test:watch",
     "test:unit:api:cov": "pnpm --filter @financy/api test:cov",
