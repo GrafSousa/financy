@@ -3,7 +3,7 @@ import { Skeleton } from '@/components/skeleton';
 
 export function CategoryCardSkeleton() {
   return (
-    <Card className='col-span-3 flex flex-col gap-5 h-fit'>
+    <Card className='col-span-12 flex flex-col gap-5 h-fit p-4 md:col-span-3 md:p-6'>
       <div className='flex flex-row items-center justify-between'>
         <Skeleton className='p-3' rounded='lg' />
 
