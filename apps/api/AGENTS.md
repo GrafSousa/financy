@@ -89,7 +89,6 @@ When in doubt about an API, check the `.d.ts` files in `node_modules/@nestjs/*`:
 - **Editing can't clear fields**: `EditCategoryUseCase` only applies `description`/`icon`/`color` when they are truthy, so the description can't be cleared.
 - **Inconsistent imports**: `entities/user.ts` and `category-already-exists-error.ts` use long relative paths; `auth.module.ts`, `session-auth.provider.ts` and `main.ts` use the `.js` extension. The rest of the code uses `@/` without extension.
 - **Routes**: the resource is singular (`/category`), and `CreateCategoryController` declares `@Controller('/category')` with a leading slash, while the others don't. Keep it consistent or standardize in a dedicated refactor.
-- The session `trustedOrigins` is hardcoded to `http://localhost:3000` in `app.module.ts`, while CORS uses `CORS_ORIGIN`. In the Web e2e tests (port 3001) this may diverge.
 - `AuthenticateUserResponse` (`{ accessToken }`) in `@financy/contracts` is a JWT leftover and is unused.
 - `FetchCategoriesUseCase` declares `Either<null, ...>`, but never returns `left`.
 - **E2E file names**: older files are `<action>.e2e-spec.ts` (`authenticate.e2e-spec.ts`) and newer ones are `<action>.controller.e2e-spec.ts`. The edit test uses `[EDIT] /category` instead of `[PUT] /category/:id`.

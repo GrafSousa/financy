@@ -2,21 +2,23 @@
 
 Personal finance app (users, accounts, categories and transactions) organized as a **pnpm + Turborepo** monorepo.
 
-| Workspace            | Path                 | Main stack                                                       | Detailed guide                           |
-| -------------------- | -------------------- | ---------------------------------------------------------------- | ---------------------------------------- |
-| `@financy/api`       | `apps/api`           | NestJS 12, Prisma 7 (`pg` adapter), PostgreSQL 18, Zod 4, Vitest | [apps/api/AGENTS.md](apps/api/AGENTS.md) |
-| `@financy/contracts` | `packages/contracts` | Zod schemas + types shared by API and Web (built with `tsup`)    | —                                        |
-| `@financy/utils`     | `packages/utils`     | Shared pure functions (e.g. `normalizeString`)                   | —                                        |
+| Workspace            | Path                 | Main stack                                                                         | Detailed guide                           |
+| -------------------- | -------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------- |
+| `@financy/api`       | `apps/api`           | NestJS 12, Prisma 7 (`pg` adapter), PostgreSQL 18, Zod 4, Vitest                   | [apps/api/AGENTS.md](apps/api/AGENTS.md) |
+| `@financy/web`       | `apps/web`           | Next.js 16 (App Router), React 19, TanStack Query, Tailwind 4, Base UI, Playwright | [apps/web/AGENTS.md](apps/web/AGENTS.md) |
+| `@financy/contracts` | `packages/contracts` | Zod schemas + types shared by API and Web (built with `tsup`)                      | —                                        |
+| `@financy/utils`     | `packages/utils`     | Shared pure functions (e.g. `normalizeString`)                                     | —                                        |
 
-## Current feature status
+## What exists in the code today
 
-| Feature                                 | API | Web | Notes                                                             |
-| --------------------------------------- | --- | --- | ----------------------------------------------------------------- |
-| User sign-up                            | ✅  | ✅  | `POST /accounts` · `/register`                                    |
-| Sign-in / sign-out (cookie session)     | ✅  | ✅  | `POST /sessions`, `POST /sign-out` · `/sign-in`                   |
-| Categories (list, create, edit, delete) | ✅  | ✅  | `/category` · `/categories`                                       |
-| Dashboard                               | —   | 🚧  | Page with static (mock) data                                      |
-| Bank accounts and transactions          | 🚧  | —   | Only the Prisma model and domain entities; no use cases/endpoints |
+The code below is a **first version (prototype)**, not finished features. Each one will be redone in its roadmap stage (see [docs/ai/project-context.md](docs/ai/project-context.md#roadmap-by-feature-22-weeks)); status and acceptance criteria live in Notion.
+
+| Area                           | Code today (API · Web)                                              | Redone in            |
+| ------------------------------ | ------------------------------------------------------------------- | -------------------- |
+| Sign-up, sign-in, sign-out     | `POST /accounts`, `POST /sessions`, `POST /sign-out` · `/register`, `/sign-in` | Stage 1 (Access)     |
+| Categories                     | `/category` (CRUD) · `/categories`                                  | Stage 2 (Categories) |
+| Dashboard                      | — · page with static (mock) data                                    | Stage 4 (Dashboard)  |
+| Bank accounts and transactions | Prisma model and domain entities only · —                           | Stage 3              |
 
 ## Technical reference docs
 
