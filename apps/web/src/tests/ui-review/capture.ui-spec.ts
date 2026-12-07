@@ -6,8 +6,6 @@ import { isAbsolute, join } from 'node:path';
 import AxeBuilder from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
 
-import { THEME_COOKIE } from '@/lib/theme';
-import { e2eEnv } from '@/tests/e2e/env';
 import { test } from '@/tests/e2e/fixtures/test';
 
 const route = process.env.UI_ROUTE;
@@ -33,30 +31,6 @@ const widths = [
   { name: 'mobile', width: 390, height: 844 },
   { name: 'desktop', width: 1280, height: 800 },
 ] as const;
-
-// Synthetic account, recreated for each capture (the database is cleaned before each one).
-const user = {
-  name: 'John Doe',
-  email: 'johndoe@test.com',
-  password: '12345678',
-};
-
-async function signIn(page: Page) {
-  const response = await page.request.post(
-    `${e2eEnv.NEXT_PUBLIC_API_URL}/accounts`,
-    { data: user },
-  );
-
-  if (!response.ok()) {
-    throw new Error(`Could not create the capture account: ${response.status()}`);
-  }
-
-  await page.goto('/sign-in');
-  await page.getByLabel('E-mail').fill(user.email);
-  await page.getByLabel('Senha').fill(user.password);
-  await page.getByRole('button', { name: 'Entrar' }).click();
-  await page.waitForURL((url) => url.pathname !== '/sign-in');
-}
 
 async function capture(page: Page, name: string) {
   await page.waitForLoadState('networkidle');
@@ -96,25 +70,26 @@ test.describe('ui-review capture', () => {
   });
 
   for (const theme of themes) {
-    for (const size of widths) {
-      test(`${theme} ${size.name}`, async ({ page, context }) => {
-        await page.setViewportSize({ width: size.width, height: size.height });
-        await context.addCookies([
-          { name: THEME_COOKIE, value: theme, url: e2eEnv.E2E_BASE_URL },
-        ]);
+    test.describe(theme, () => {
+      test.use({ theme });
 
-        if (needsAuth) {
-          await signIn(page);
-        }
+      for (const size of widths) {
+        test(size.name, async ({ page, signIn }) => {
+          await page.setViewportSize({ width: size.width, height: size.height });
 
-        await page.goto(route!);
-        await capture(page, `${theme}-${size.name}`);
+          if (needsAuth) {
+            await signIn();
+          }
 
-        if (extraState === 'submit-empty') {
-          await page.locator('form button[type="submit"]').first().click();
-          await capture(page, `${theme}-${size.name}-submit-empty`);
-        }
-      });
-    }
+          await page.goto(route!);
+          await capture(page, `${theme}-${size.name}`);
+
+          if (extraState === 'submit-empty') {
+            await page.locator('form button[type="submit"]').first().click();
+            await capture(page, `${theme}-${size.name}-submit-empty`);
+          }
+        });
+      }
+    });
   }
 });
