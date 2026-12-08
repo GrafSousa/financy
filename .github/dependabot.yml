@@ -1,0 +1,45 @@
+version: 2
+updates:
+  - package-ecosystem: npm # covers pnpm (reads pnpm-lock.yaml)
+    directories: ['/', '/apps/*', '/packages/*']
+    schedule: { interval: weekly, day: monday }
+    open-pull-requests-limit: 5
+    versioning-strategy: increase # keeps exact versions (saveExact)
+    cooldown:
+      default-days: 7 # don't propose versions younger than 7 days
+    commit-message: { prefix: 'chore(deps)' }
+    groups:
+      nestjs:
+        patterns: ['@nestjs/*']
+        update-types: [minor, patch]
+      next-react:
+        patterns:
+          ['next', 'react', 'react-dom', 'eslint-config-next', '@types/react*']
+        update-types: [minor, patch]
+      prisma:
+        patterns: ['prisma', '@prisma/*']
+        update-types: [minor, patch]
+      testing:
+        patterns:
+          [
+            'vitest*',
+            '@vitest/*',
+            '@playwright/test',
+            '@axe-core/*',
+            'supertest',
+            '@types/supertest',
+            '@faker-js/faker',
+          ]
+        update-types: [minor, patch]
+      minor-and-patch:
+        patterns: ['*']
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: '/'
+    schedule: { interval: weekly, day: monday }
+    commit-message: { prefix: 'ci' }
+    groups:
+      actions:
+        patterns: ['*']
+        update-types: [minor, patch]
