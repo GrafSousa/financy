@@ -108,8 +108,8 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build shared contracts
-        run: pnpm --filter @financy/contracts build
+      - name: Build internal packages
+        run: pnpm --filter "@financy/api^..." build
 
       - name: Generate Prisma Client
         run: pnpm db:generate
@@ -162,7 +162,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Build shared contracts
-        run: pnpm --filter @financy/contracts build
+        run: pnpm --filter "@financy/api^..." --filter "@financy/web^..." build
 
       - name: Generate Prisma Client
         run: pnpm db:generate
