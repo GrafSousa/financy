@@ -22,7 +22,7 @@ test.describe('e2e: Register page', () => {
     });
 
     await expect(
-      page.getByRole('heading', { name: 'Fazer login' }),
+      page.getByRole('heading', { name: 'Bem-vindo de volta' }),
     ).toBeVisible();
   });
 });

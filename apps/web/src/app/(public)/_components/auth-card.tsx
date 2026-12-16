@@ -1,9 +1,38 @@
-function AuthCardRoot(props: React.ComponentProps<'div'>) {
+interface AuthCardRootProps {
+  children: React.ReactNode;
+  mascot?: React.ReactNode;
+}
+
+function AuthCardRoot({ children, mascot }: AuthCardRootProps) {
   return (
     <div
-      className='w-full max-w-110 grid grid-cols-4 gap-4 justify-items-center p-6 md:p-8 bg-surface border border-hair rounded-card shadow-card'
-      {...props}
-    />
+      className={
+        mascot
+          ? 'relative mt-20 w-full max-w-auth-sm md:mt-25 md:max-w-auth'
+          : 'relative w-full max-w-auth-sm md:max-w-auth'
+      }
+    >
+      {mascot && (
+        <div className='absolute -top-19.5 left-1/2 z-10 w-29.5 -translate-x-1/2 md:-top-23 md:w-35'>
+          {mascot}
+        </div>
+      )}
+
+      <div
+        data-spot
+        className='auth-spot-border relative rounded-card p-px shadow-auth-card'
+      >
+        <div
+          className={
+            mascot
+              ? 'auth-spot-fill grid grid-cols-4 gap-4 rounded-card px-6 pt-14 pb-7 sobria:backdrop-blur-lg md:px-9 md:pt-16 md:pb-8'
+              : 'auth-spot-fill grid grid-cols-4 gap-4 rounded-card p-6 sobria:backdrop-blur-lg md:p-8'
+          }
+        >
+          {children}
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -14,14 +43,31 @@ interface AuthCardHeaderProps {
 
 function AuthCardHeader({ title, description }: AuthCardHeaderProps) {
   return (
-    <div className='mb-4 col-span-4 flex flex-col items-center gap-2'>
-      <h1 className='text-text leading-7 font-bold text-sans text-xl'>
+    <div className='col-span-4 mb-2 flex flex-col items-center gap-1.5 text-center'>
+      <h1 className='font-sans text-title-lg font-extrabold tracking-tight text-text sobria:text-title-sm sobria:font-semibold'>
         {title}
       </h1>
 
-      <span className=' text-muted leading-7 font-normal text-sans text-base'>
+      <p className='font-sans text-base text-muted sobria:font-num sobria:text-caption sobria:leading-5'>
         {description}
-      </span>
+      </p>
+    </div>
+  );
+}
+
+interface AuthCardDividerProps {
+  label: string;
+}
+
+function AuthCardDivider({ label }: AuthCardDividerProps) {
+  return (
+    <div
+      aria-hidden='true'
+      className='flex w-full items-center gap-3 text-caption text-muted'
+    >
+      <span className='h-px flex-1 bg-hair' />
+      {label}
+      <span className='h-px flex-1 bg-hair' />
     </div>
   );
 }
@@ -32,12 +78,8 @@ interface AuthCardFooterProps {
 
 function AuthCardFooter({ children }: AuthCardFooterProps) {
   return (
-    <div className='mt-4 col-span-4 w-full flex flex-col gap-8 items-center'>
-      <div className=' flex flex-row w-full items-center gap-3'>
-        <div className='flex-1 h-px border w-full border-border' />
-        <p className='text-muted leading-5 font-sans text-sm'>ou</p>
-        <div className='flex-1 h-px border border-border' />
-      </div>
+    <div className='col-span-4 mt-4 flex w-full flex-col items-center gap-8'>
+      <AuthCardDivider label='ou' />
 
       {children}
     </div>
@@ -47,5 +89,6 @@ function AuthCardFooter({ children }: AuthCardFooterProps) {
 export const AuthCard = {
   Root: AuthCardRoot,
   Header: AuthCardHeader,
+  Divider: AuthCardDivider,
   Footer: AuthCardFooter,
 };

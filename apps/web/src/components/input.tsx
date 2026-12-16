@@ -1,17 +1,22 @@
 import { ComponentProps } from 'react';
+import { X } from 'lucide-react';
 import { Field } from '@base-ui/react/field';
 import { tv, VariantProps } from 'tailwind-variants';
 
-export const inputVariants = tv({
+export const inputVariants = tv(
+  {
   base: 'font-sans font-normal transition-all',
   slots: {
-    root: 'flex flex-col w-full gap-2',
+    root: 'group flex flex-col w-full gap-2',
     content: [
-      'px-3 py-3.5 gap-3 inline-flex items-center rounded-field border border-border bg-surface-2 focus-within:border-accent focus-within:ring-3 focus-within:ring-focus-ring',
+      'h-12 px-3.5 gap-3 inline-flex items-center rounded-field border border-border bg-surface-2 focus-within:border-accent focus-within:ring-3 focus-within:ring-focus-ring',
+      'group-data-invalid:border-danger',
     ],
     label: [
-      'font-medium text-sm leading-5 text-text',
-      'data-focused:text-accent data-filled:text-text data-invalid:text-danger',
+      'font-semibold text-sm leading-5 text-text',
+      // Sóbria: small mono uppercase label (handoff: Tipografia, "Rótulo").
+      'sobria:font-num sobria:font-medium sobria:text-label sobria:uppercase sobria:tracking-label sobria:text-muted',
+      'data-focused:text-accent data-invalid:text-danger',
     ],
     input: [
       'w-full text-text outline-none text-base leading-4 placeholder:text-placeholder',
@@ -23,8 +28,19 @@ export const inputVariants = tv({
     ],
     suffix: 'text-text',
     helper: 'text-xs text-muted leading-4',
+    error: 'animate-pop flex items-center gap-1.5 text-caption text-danger',
   },
-});
+  },
+  {
+    twMergeConfig: {
+      extend: {
+        classGroups: {
+          'font-size': [{ text: ['label', 'caption', 'title-sm', 'title-lg'] }],
+        },
+      },
+    },
+  },
+);
 
 type InputRootProps = Field.Root.Props & VariantProps<typeof inputVariants>;
 
@@ -111,4 +127,22 @@ export const Input = {
   Control: InputControl,
   Label: InputLabel,
   HelperText: InputHelperText,
+  Error: InputError,
 };
+
+type InputErrorProps = Omit<Field.Description.Props, 'className'>;
+
+/**
+ * Field error under the input, with an icon (never color alone).
+ * Rendered as the field description, so the input points to it via aria-describedby.
+ */
+function InputError({ children, ...rest }: InputErrorProps) {
+  const { error } = inputVariants();
+
+  return (
+    <Field.Description className={error()} {...rest}>
+      <X size={14} aria-hidden='true' className='shrink-0' />
+      {children}
+    </Field.Description>
+  );
+}
