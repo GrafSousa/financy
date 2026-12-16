@@ -38,8 +38,9 @@ const relative = path
   .split(path.sep)
   .join('/');
 
+// Also allows the same path inside a Claude Code worktree (.claude/worktrees/<name>/apps/web/...).
 const allowedPath =
-  /^apps\/web\/src\/app\/(?:[^/]+\/)*[^/]+\.e2e-spec\.ts$/;
+  /^(?:\.claude\/worktrees\/[^/]+\/)?apps\/web\/src\/app\/(?:[^/]+\/)*[^/]+\.e2e-spec\.ts$/;
 
 if (relative.split('/').includes('..') || !allowedPath.test(relative)) {
   block(

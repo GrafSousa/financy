@@ -11,7 +11,7 @@ export const buttonVariants = tv({
   variants: {
     variant: {
       solid: [
-        'bg-accent text-accent-text hover:brightness-110 shadow-primary',
+        'bg-accent text-accent-text hover:brightness-106 hover:-translate-y-px shadow-primary',
         'focus-within:ring-2 focus-visible:ring-focus-ring',
       ],
       outline: [
@@ -27,6 +27,7 @@ export const buttonVariants = tv({
     size: {
       md: 'text-base px-4 py-3',
       sm: 'text-sm px-3 py-2',
+      lg: 'h-12 text-base font-semibold px-4',
     },
   },
   defaultVariants: {

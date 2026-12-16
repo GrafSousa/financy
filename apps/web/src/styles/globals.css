@@ -72,6 +72,34 @@
   --tag-red-text: light-dark(#b91c1c, #fca5a5);
   --tag-red-icon: light-dark(#dc2626, #f87171);
 
+  /* Mascot (piggy bank): pink with cheeks in Lúdica, neon outline in Sóbria. */
+  --piggy-body: light-dark(#f9a8d4, #0f1a15);
+  --piggy-line: light-dark(#ec4899, #3ddc97);
+  --piggy-outline: light-dark(#f9a8d4, #3ddc97); /* body edge: invisible in Lúdica */
+  --piggy-feet: light-dark(#ec4899, #1f6f43);
+  --piggy-slot: light-dark(#831843, #3ddc97);
+  --piggy-snout: light-dark(#f472b6, #14301f);
+  --piggy-snout-line: light-dark(#f472b6, #3ddc97);
+  --piggy-ink: light-dark(#1f2937, #3ddc97); /* eyes, mouth, nostrils */
+  --piggy-glint: light-dark(#ffffff, #0a0e0c);
+  --piggy-cheek: light-dark(#db2777, transparent);
+  --piggy-hoof-line: light-dark(#f9a8d4, #0f1a15);
+  --piggy-coin: light-dark(#facc15, #3ddc97);
+  --piggy-coin-line: light-dark(#ca8a04, #9ff5d0);
+  --piggy-spark: light-dark(#f59e0b, #3ddc97);
+  --piggy-tear: #60a5fa;
+  --piggy-shadow: light-dark(rgb(17 24 39 / 0.12), rgb(61 220 151 / 0.3));
+
+  /* Access screens: aurora blobs, cursor light and card (canvas: Login). */
+  --aurora-1: light-dark(rgb(191 219 254 / 0.39), rgb(31 111 67 / 0.25));
+  --aurora-2: light-dark(rgb(233 213 255 / 0.28), rgb(22 163 74 / 0.18));
+  --aurora-3: light-dark(rgb(254 215 170 / 0.21), rgb(14 116 144 / 0.14));
+  --aurora-4: light-dark(rgb(187 247 208 / 0.28), transparent);
+  --spot-border: light-dark(rgb(31 111 67 / 0.4), rgb(61 220 151 / 0.55));
+  --spot-fill: light-dark(rgb(22 163 74 / 0.05), rgb(61 220 151 / 0.07));
+  --spot-glow: light-dark(rgb(22 163 74 / 0.05), rgb(61 220 151 / 0.06));
+  --auth-card-bg: light-dark(#ffffff, rgb(17 23 20 / 0.82));
+
   /* Not themed */
   --radius-pill: 999px;
   --font-sans: var(--font-inter-sans-next), system-ui, sans-serif;
@@ -94,6 +122,7 @@
   --font-num: var(--font-sans);
   --shadow-card: 0 10px 30px rgb(17 24 39 / 0.05);
   --shadow-primary: 0 4px 0 #124b2b;
+  --shadow-auth-card: 0 24px 60px rgb(17 24 39 / 0.1);
 }
 
 [data-theme='ludica'] {
@@ -109,6 +138,7 @@
   --shadow-card: none;
   --shadow-primary:
     0 0 0 1px rgb(61 220 151 / 0.4), 0 8px 24px rgb(61 220 151 / 0.25);
+  --shadow-auth-card: 0 30px 80px rgb(0 0 0 / 0.45);
 }
 
 /* "Automático" with a dark system theme: same non-color values as Sóbria. */
@@ -121,6 +151,22 @@
     --shadow-card: none;
     --shadow-primary:
       0 0 0 1px rgb(61 220 151 / 0.4), 0 8px 24px rgb(61 220 151 / 0.25);
+    --shadow-auth-card: 0 30px 80px rgb(0 0 0 / 0.45);
+  }
+}
+
+/*
+ * `sobria:` variant: styles that only apply to the Sóbria version (forced, or "Automático" with a dark system theme).
+ * Lúdica is the default, so it needs no variant.
+ */
+@custom-variant sobria {
+  [data-theme='sobria'] & {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) & {
+      @slot;
+    }
   }
 }
 
@@ -177,6 +223,30 @@
   --color-tag-red-text: var(--tag-red-text);
   --color-tag-red-icon: var(--tag-red-icon);
 
+  --color-piggy-body: var(--piggy-body);
+  --color-piggy-line: var(--piggy-line);
+  --color-piggy-outline: var(--piggy-outline);
+  --color-piggy-feet: var(--piggy-feet);
+  --color-piggy-slot: var(--piggy-slot);
+  --color-piggy-snout: var(--piggy-snout);
+  --color-piggy-snout-line: var(--piggy-snout-line);
+  --color-piggy-ink: var(--piggy-ink);
+  --color-piggy-glint: var(--piggy-glint);
+  --color-piggy-cheek: var(--piggy-cheek);
+  --color-piggy-hoof-line: var(--piggy-hoof-line);
+  --color-piggy-coin: var(--piggy-coin);
+  --color-piggy-coin-line: var(--piggy-coin-line);
+  --color-piggy-spark: var(--piggy-spark);
+  --color-piggy-tear: var(--piggy-tear);
+
+  --color-aurora-1: var(--aurora-1);
+  --color-aurora-2: var(--aurora-2);
+  --color-aurora-3: var(--aurora-3);
+  --color-aurora-4: var(--aurora-4);
+  --color-auth-card: var(--auth-card-bg);
+
+  --shadow-auth-card: var(--shadow-auth-card);
+
   --radius-card: var(--radius-card);
   --radius-field: var(--radius-field);
   --radius-button: var(--radius-button);
@@ -201,6 +271,18 @@
   --text-label--line-height: 16px;
   --text-title-sm: 22px; /* page title on mobile */
   --text-title-sm--line-height: 32px;
+  --text-title-lg: 28px; /* access screens title (Lúdica) */
+  --text-title-lg--line-height: 36px;
+  --text-caption: 13px; /* field errors, divider, subtitle (Sóbria) */
+  --text-caption--line-height: 18px;
+
+  --blur-aurora: 80px;
+
+  --tracking-label: 0.08em; /* uppercase field label (Sóbria) */
+
+  /* Access screens (handoff: Layout, Mascote). */
+  --container-auth: 420px;
+  --container-auth-sm: 360px;
 
   /* Mobile bottom nav (handoff: Layout, < 768 px). */
   --spacing-bottom-nav: 72px;
@@ -212,6 +294,99 @@
   --animate-toastin: toastin 300ms cubic-bezier(0.2, 0.8, 0.3, 1.2) both;
   --animate-rowin: rowin 350ms ease both;
   --animate-shimmer: shimmer 1.4s linear infinite;
+
+  /* Mascot (handoff: Mascote). */
+  --animate-float: float 4s ease-in-out infinite;
+  --animate-blink: blink 4.8s infinite;
+  --animate-scan: scan 0.9s ease-in-out infinite;
+  --animate-shake-a: shake-a 0.45s ease;
+  --animate-shake-b: shake-b 0.45s ease;
+  --animate-bounce: bounce 0.9s ease;
+  --animate-wag: wag 1.8s ease-in-out infinite;
+  --animate-ear: ear 5s ease-in-out infinite;
+  --animate-hoof: hoof 0.32s cubic-bezier(0.2, 0.8, 0.3, 1.25) both;
+  --animate-coindrop: coindrop 0.9s cubic-bezier(0.5, 0, 0.8, 0.6) both;
+  --animate-popout: popout 0.5s cubic-bezier(0.2, 0.8, 0.3, 1.25) both;
+  --animate-twinkle: twinkle 1.3s ease-in-out infinite;
+
+  /* Aurora background (access screens). */
+  --animate-drift-1: drift-1 22s ease-in-out infinite;
+  --animate-drift-2: drift-2 26s ease-in-out infinite;
+  --animate-drift-3: drift-3 30s ease-in-out infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+  @keyframes blink {
+    0%, 92%, 100% { transform: scaleY(1); }
+    95% { transform: scaleY(0.1); }
+  }
+  @keyframes scan {
+    0%, 100% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+  }
+  /* Two identical shakes: alternating them restarts the animation on every invalid submit. */
+  @keyframes shake-a {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-9px); }
+    40% { transform: translateX(9px); }
+    60% { transform: translateX(-5px); }
+    80% { transform: translateX(5px); }
+  }
+  @keyframes shake-b {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-9px); }
+    40% { transform: translateX(9px); }
+    60% { transform: translateX(-5px); }
+    80% { transform: translateX(5px); }
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    30% { transform: translateY(-16px); }
+    55% { transform: translateY(0); }
+    75% { transform: translateY(-6px); }
+  }
+  @keyframes wag {
+    0%, 100% { transform: rotate(0); }
+    50% { transform: rotate(14deg); }
+  }
+  @keyframes ear {
+    0%, 88%, 100% { transform: rotate(0); }
+    92% { transform: rotate(-9deg); }
+    96% { transform: rotate(6deg); }
+  }
+  @keyframes hoof {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: none; opacity: 1; }
+  }
+  @keyframes coindrop {
+    0% { transform: translateY(-30px); opacity: 0; }
+    15% { opacity: 1; }
+    65% { transform: translateY(30px); opacity: 1; }
+    100% { transform: translateY(34px); opacity: 0; }
+  }
+  @keyframes popout {
+    0% { transform: translate(-26px, 14px) rotate(-40deg); opacity: 0; }
+    30% { opacity: 1; }
+    100% { transform: none; opacity: 1; }
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0; transform: scale(0.4); }
+    50% { opacity: 1; transform: scale(1); }
+  }
+  @keyframes drift-1 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(70px, -40px) scale(1.12); }
+  }
+  @keyframes drift-2 {
+    0%, 100% { transform: translate(0, 0) scale(1.05); }
+    50% { transform: translate(-60px, 50px) scale(0.92); }
+  }
+  @keyframes drift-3 {
+    0%, 100% { transform: translate(0, 0) scale(0.95); }
+    50% { transform: translate(40px, 60px) scale(1.1); }
+  }
 
   @keyframes rise {
     from {
@@ -288,6 +463,8 @@ body {
   background-size:
     auto,
     22px 22px;
+  /* The glow appears once; only the dot grid repeats (pages taller than the screen). */
+  background-repeat: no-repeat, repeat;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -302,6 +479,7 @@ body {
     background-size:
       auto,
       22px 22px;
+    background-repeat: no-repeat, repeat;
   }
 }
 
@@ -324,4 +502,58 @@ body {
   padding-bottom: calc(
     var(--spacing-bottom-nav) + var(--space-6) + env(safe-area-inset-bottom)
   );
+}
+
+/* Mascot drop shadow: soft grey in Lúdica, neon glow in Sóbria. */
+@utility piggy-shadow {
+  filter: drop-shadow(0 10px 18px var(--piggy-shadow));
+}
+
+/* SVG parts that rotate or scale around their own box (eyes, ears, tail, sparkles). */
+@utility origin-fill-center {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@utility origin-fill-bottom {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+@utility origin-fill-left {
+  transform-box: fill-box;
+  transform-origin: left center;
+}
+
+/* Staggered mascot animations (ears, sparkles). */
+@utility animate-delay-* {
+  animation-delay: calc(--value(integer) * 1ms);
+}
+
+/*
+ * Access screens: light that follows the pointer (handoff: Movimento, "Luz do cursor").
+ * AuthBackground writes the pointer position to --pointer-x / --pointer-y on each lit
+ * element ([data-spot]), relative to that element's own box.
+ * Without a pointer (or before it moves) the light sits off screen.
+ */
+@utility auth-glow {
+  background: radial-gradient(
+      520px circle at var(--pointer-x, -999px) var(--pointer-y, -999px),
+      var(--spot-glow),
+      transparent 70%
+    );
+}
+@utility auth-spot-border {
+  background: radial-gradient(
+      280px circle at var(--pointer-x, -999px) var(--pointer-y, -999px),
+      var(--spot-border),
+      var(--hair) 70%
+    );
+}
+@utility auth-spot-fill {
+  background:
+    radial-gradient(
+        380px circle at var(--pointer-x, -999px) var(--pointer-y, -999px),
+        var(--spot-fill),
+        transparent 70%
+      ),
+    var(--auth-card-bg);
 }

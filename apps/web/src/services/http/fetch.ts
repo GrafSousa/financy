@@ -1,4 +1,5 @@
 import { HttpClient } from './http-client';
+import { HttpError } from './http-error';
 
 export class FetchClient implements HttpClient {
   private baseUrl: string;
@@ -17,10 +18,10 @@ export class FetchClient implements HttpClient {
     });
 
     if (!response.ok) {
-      const errorData = await response.json();
+      const errorData = await response.json().catch(() => undefined);
 
       if (
-        errorData.statusCode === 401 &&
+        response.status === 401 &&
         url !== 'sessions' &&
         typeof window !== 'undefined'
       ) {
@@ -30,11 +31,9 @@ export class FetchClient implements HttpClient {
         });
 
         window.location.replace('/sign-in');
-
-        throw new Error(errorData);
       }
 
-      throw new Error(errorData);
+      throw new HttpError(response.status, errorData);
     }
 
     const hasBody =

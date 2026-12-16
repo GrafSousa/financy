@@ -35,6 +35,20 @@ test('allows an Edit of a spec', () => {
   assert.equal(run(edit), 0);
 });
 
+test('allows a spec inside a worktree', () => {
+  const inWorktree = `.claude/worktrees/some-branch/${spec}`;
+  assert.equal(run(write(inWorktree)), 0);
+  assert.equal(run(write(path.join(projectDir, inWorktree))), 0);
+});
+
+test('blocks app code inside a worktree', () => {
+  assert.equal(
+    run(write('.claude/worktrees/some-branch/apps/web/src/app/(public)/sign-in/form.tsx')),
+    2,
+  );
+  assert.equal(run(write('.claude/worktrees/a/b/apps/web/src/app/x.e2e-spec.ts')), 2);
+});
+
 test('blocks app code', () => {
   assert.equal(run(write('apps/web/src/app/(public)/sign-in/form.tsx')), 2);
 });

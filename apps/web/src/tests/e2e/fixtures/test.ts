@@ -75,8 +75,8 @@ export const test = base.extend<MyFixtures, WorkerFixtures>({
       expect(created.ok()).toBe(true);
 
       await page.goto('/sign-in');
-      await page.getByLabel('E-mail').fill(testUser.email);
-      await page.getByLabel('Senha').fill(testUser.password);
+      await page.getByLabel('E-mail', { exact: true }).fill(testUser.email);
+      await page.getByLabel('Senha', { exact: true }).fill(testUser.password);
       await page.getByRole('button', { name: 'Entrar' }).click();
 
       await expect(page).toHaveURL(/\/dashboard$/);

@@ -1,114 +1,178 @@
 'use client';
-import { toast } from 'sonner';
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { useForm } from 'react-hook-form';
-import { Form as BaseForm } from '@base-ui/react/form';
-import { Eye, EyeClosed, LoaderCircle, Lock, Mail } from 'lucide-react';
-import {
-  AuthenticateUserRequest,
-  authenticateUserSchema,
-} from '@financy/contracts';
 
+import Link from 'next/link';
+import { Form as BaseForm } from '@base-ui/react/form';
+import {
+  Check,
+  Eye,
+  EyeClosed,
+  LoaderCircle,
+  Lock,
+  LogIn,
+  Mail,
+} from 'lucide-react';
+
+import { AuthCard } from '../_components/auth-card';
+import { SocialSignIn } from '../_components/social-sign-in';
 import { Button } from '@/components/button';
+import { FormAlert } from '@/components/form-alert';
 import { Input } from '@/components/input';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useCreateSession } from '@/hooks/useAuthApi';
+import { Piggy } from '@/components/piggy';
+import { useSignInForm } from './_hooks/useSignInForm';
 
 export function SignInForm() {
-  const router = useRouter();
-  const [showPassword, setShowPassword] = useState(false);
-  const { mutate, isPending } = useCreateSession();
-
   const {
-    register,
-    handleSubmit,
-    formState: { errors },
-  } = useForm({
-    resolver: zodResolver(authenticateUserSchema),
-  });
-
-  async function onSubmit(data: AuthenticateUserRequest) {
-    mutate(data, {
-      onSuccess: () => {
-        router.replace('/dashboard');
-      },
-      onError: (response) => {
-        console.error(response);
-
-        toast.error(
-          'Não foi possível realizar o login. Verifique os dados ou tente novamente mais tarde.',
-        );
-      },
-    });
-  }
+    emailField,
+    passwordField,
+    errors,
+    onSubmit,
+    formAlert,
+    networkAlert,
+    isLoading,
+    isSuccess,
+    isBusy,
+    showPassword,
+    togglePassword,
+    piggy,
+  } = useSignInForm();
 
   return (
-    <BaseForm
-      className='col-span-4 w-full space-y-4'
-      id='sign-in-form'
-      onSubmit={handleSubmit(onSubmit)}
+    <AuthCard.Root
+      mascot={
+        <Piggy {...piggy} className='w-full' />
+      }
     >
-      <Input.Root>
-        <Input.Label>E-mail</Input.Label>
-        <Input.Content>
-          <Input.Prefix>
-            <Mail size={16} />
-          </Input.Prefix>
-          <Input.Control
-            placeholder='mail@exemplo.com'
-            {...register('email')}
-          />
-        </Input.Content>
+      <AuthCard.Header
+        title='Bem-vindo de volta'
+        description='Entre para ver suas finanças.'
+      />
 
-        {errors.email && (
-          <Input.HelperText className='text-danger'>
-            Campo obrigatório
-          </Input.HelperText>
-        )}
-      </Input.Root>
+      <BaseForm
+        id='sign-in-form'
+        noValidate
+        className='col-span-4 flex w-full flex-col gap-4.5'
+        onSubmit={onSubmit}
+      >
+        {formAlert && <FormAlert>{formAlert}</FormAlert>}
 
-      <Input.Root>
-        <Input.Label>Senha</Input.Label>
-        <Input.Content>
-          <Input.Prefix>
-            <Lock size={16} />
-          </Input.Prefix>
+        <Input.Root invalid={!!errors.email}>
+          <Input.Label>E-mail</Input.Label>
+          <Input.Content>
+            <Input.Prefix>
+              <Mail size={16} aria-hidden='true' />
+            </Input.Prefix>
+            <Input.Control
+              type='email'
+              autoComplete='email'
+              placeholder='nome@exemplo.com'
+              {...emailField}
+            />
+          </Input.Content>
 
-          <Input.Control
-            type={showPassword ? 'text' : 'password'}
-            placeholder='Digite sua senha'
-            {...register('password')}
-          />
+          {errors.email && <Input.Error>{errors.email.message}</Input.Error>}
+        </Input.Root>
 
-          <Input.Suffix>
-            <button
-              type='button'
-              className='px-1 py-1 rounded-lg outline-none flex items-center justify-center cursor-pointer focus:ring-2 focus:ring-focus-ring'
-              onClick={() => setShowPassword((state) => !state)}
-            >
-              {showPassword ? <Eye size={16} /> : <EyeClosed size={16} />}
-            </button>
-          </Input.Suffix>
-        </Input.Content>
+        <Input.Root invalid={!!errors.password}>
+          <Input.Label>Senha</Input.Label>
+          <Input.Content>
+            <Input.Prefix>
+              <Lock size={16} aria-hidden='true' />
+            </Input.Prefix>
 
-        {errors.password && (
-          <Input.HelperText className='text-danger'>
-            A senha deve ter no mínimo 8 caracteres
-          </Input.HelperText>
-        )}
-      </Input.Root>
+            <Input.Control
+              type={showPassword ? 'text' : 'password'}
+              autoComplete='current-password'
+              placeholder='Sua senha'
+              {...passwordField}
+            />
 
-      <Button type='submit' form='sign-in-form' disabled={isPending}>
-        {isPending ? (
-          <>
-            <span>Carregando...</span>
-            <LoaderCircle size={16} className='animate-spin' />
-          </>
-        ) : (
-          'Entrar'
-        )}
-      </Button>
-    </BaseForm>
+            <Input.Suffix>
+              <button
+                type='button'
+                aria-label={showPassword ? 'Ocultar senha' : 'Mostrar senha'}
+                aria-pressed={showPassword}
+                className='-mr-1.5 flex size-touch cursor-pointer items-center justify-center rounded-button text-muted outline-none focus-visible:ring-2 focus-visible:ring-focus-ring md:size-9'
+                onClick={togglePassword}
+              >
+                {showPassword ? (
+                  <Eye size={18} aria-hidden='true' />
+                ) : (
+                  <EyeClosed size={18} aria-hidden='true' />
+                )}
+              </button>
+            </Input.Suffix>
+          </Input.Content>
+
+          {errors.password && (
+            <Input.Error>{errors.password.message}</Input.Error>
+          )}
+        </Input.Root>
+
+        <div className='-mt-1.5 flex justify-end'>
+          {/* The password recovery screen doesn't exist yet: the link is shown but doesn't navigate. */}
+          <a
+            href='#'
+            onClick={(event) => event.preventDefault()}
+            className='text-sm font-medium text-accent hover:underline focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-accent'
+          >
+            Esqueci minha senha
+          </a>
+        </div>
+
+        {networkAlert && <FormAlert>{networkAlert}</FormAlert>}
+
+        <Button
+          type='submit'
+          form='sign-in-form'
+          size='lg'
+          aria-busy={isLoading}
+          disabled={isBusy}
+          className='disabled:opacity-100'
+        >
+          {isLoading && (
+            <>
+              <LoaderCircle
+                size={16}
+                aria-hidden='true'
+                className='animate-spin'
+              />
+              Entrando…
+            </>
+          )}
+          {isSuccess && (
+            <>
+              <Check size={18} aria-hidden='true' />
+              Tudo certo
+            </>
+          )}
+          {!isBusy && (
+            <>
+              Entrar
+              <LogIn size={18} aria-hidden='true' />
+            </>
+          )}
+        </Button>
+
+        <p role='status' className='sr-only'>
+          {isLoading && 'Entrando…'}
+          {isSuccess && 'Tudo certo'}
+        </p>
+
+        <div className='flex flex-col items-center gap-3'>
+          <AuthCard.Divider label='ou continuar com' />
+          <SocialSignIn />
+        </div>
+
+        <p className='mt-1 text-center text-sm text-muted'>
+          Ainda não tem conta?{' '}
+          <Link
+            href='/register'
+            className='font-semibold text-accent hover:underline focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-accent'
+          >
+            Criar conta
+          </Link>
+        </p>
+      </BaseForm>
+    </AuthCard.Root>
   );
 }
