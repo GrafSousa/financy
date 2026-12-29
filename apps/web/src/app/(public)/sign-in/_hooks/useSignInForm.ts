@@ -6,21 +6,20 @@ import { useCreateSession } from '@/hooks/useAuthApi';
 import { signInMessages } from '../_lib/messages';
 import { signInResolver } from '../_lib/sign-in-resolver';
 import {
-  getEmailGaze,
-  getPiggyMood,
   getSignInErrorOutcome,
   SignInAlert,
   SignInDestination,
   SignInField,
   SignInStatus,
 } from '../_lib/sign-in-state';
-import { useRedirectAfterDelay } from './useRedirectAfterDelay';
+import { useRedirectAfterDelay } from '../../_hooks/useRedirectAfterDelay';
+import { getGaze, getPiggyMood } from '../../_lib/piggy-mood';
 
 const SUCCESS_DELAY_MS = 1200;
 
 export function useSignInForm() {
   const { mutate } = useCreateSession();
-  const redirect = useRedirectAfterDelay(SUCCESS_DELAY_MS);
+  const redirect = useRedirectAfterDelay<SignInDestination>(SUCCESS_DELAY_MS);
 
   const [status, setStatus] = useState<SignInStatus>('idle');
   const [alert, setAlert] = useState<SignInAlert | null>(null);
@@ -62,6 +61,12 @@ export function useSignInForm() {
         return registered.onBlur(event);
       },
     };
+  }
+
+  function togglePassword() {
+    setShowPassword((state) => !state);
+    // The mascot leaves the error mood, so it can cover or uncover its eyes.
+    setStatus((current) => (current === 'error' ? 'idle' : current));
   }
 
   function fail(nextAlert: SignInAlert | null) {
@@ -110,10 +115,14 @@ export function useSignInForm() {
     isSuccess: status === 'success',
     isBusy: status === 'loading' || status === 'success',
     showPassword,
-    togglePassword: () => setShowPassword((state) => !state),
+    togglePassword,
     piggy: {
-      mood: getPiggyMood({ status, focused, showPassword }),
-      gaze: getEmailGaze(email),
+      mood: getPiggyMood({
+        status,
+        watching: focused === 'email',
+        showPassword,
+      }),
+      gaze: getGaze(email),
       attempt,
     },
   };
