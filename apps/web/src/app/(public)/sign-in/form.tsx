@@ -4,8 +4,6 @@ import Link from 'next/link';
 import { Form as BaseForm } from '@base-ui/react/form';
 import {
   Check,
-  Eye,
-  EyeClosed,
   LoaderCircle,
   Lock,
   LogIn,
@@ -13,6 +11,7 @@ import {
 } from 'lucide-react';
 
 import { AuthCard } from '../_components/auth-card';
+import { PasswordToggle } from '../_components/password-toggle';
 import { SocialSignIn } from '../_components/social-sign-in';
 import { Button } from '@/components/button';
 import { FormAlert } from '@/components/form-alert';
@@ -87,19 +86,10 @@ export function SignInForm() {
             />
 
             <Input.Suffix>
-              <button
-                type='button'
-                aria-label={showPassword ? 'Ocultar senha' : 'Mostrar senha'}
-                aria-pressed={showPassword}
-                className='-mr-1.5 flex size-touch cursor-pointer items-center justify-center rounded-button text-muted outline-none focus-visible:ring-2 focus-visible:ring-focus-ring md:size-9'
-                onClick={togglePassword}
-              >
-                {showPassword ? (
-                  <Eye size={18} aria-hidden='true' />
-                ) : (
-                  <EyeClosed size={18} aria-hidden='true' />
-                )}
-              </button>
+              <PasswordToggle
+                visible={showPassword}
+                onToggle={togglePassword}
+              />
             </Input.Suffix>
           </Input.Content>
 

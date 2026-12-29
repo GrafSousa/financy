@@ -1,14 +1,10 @@
 import { useEffect, useState } from 'react';
+import type { Route } from 'next';
 import { useRouter } from 'next/navigation';
 
-import type { SignInDestination } from '../_lib/sign-in-state';
-
-/** Keeps the success state on screen for a moment, then navigates. */
-export function useRedirectAfterDelay(delayMs: number) {
+export function useRedirectAfterDelay<T extends Route>(delayMs: number) {
   const router = useRouter();
-  const [destination, setDestination] = useState<SignInDestination | null>(
-    null,
-  );
+  const [destination, setDestination] = useState<T | null>(null);
 
   useEffect(() => {
     if (!destination) return;

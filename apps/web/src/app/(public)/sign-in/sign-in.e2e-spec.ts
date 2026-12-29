@@ -79,6 +79,23 @@ test.describe('e2e: Sign-in page', () => {
     ).toBeVisible();
   });
 
+  test('mascot reacts to the password toggle after a failed submit', async ({
+    page,
+  }) => {
+    await page.goto('/sign-in');
+    // The mascot is aria-hidden: its mood is only observable through data-mood.
+    const mascot = page.locator('[data-mood]');
+
+    await page.getByRole('button', { name: 'Entrar' }).click();
+    await expect(mascot).toHaveAttribute('data-mood', 'error');
+
+    await page.getByRole('button', { name: 'Mostrar senha' }).click();
+    await expect(mascot).toHaveAttribute('data-mood', 'shy');
+
+    await page.getByRole('button', { name: 'Ocultar senha' }).click();
+    await expect(mascot).toHaveAttribute('data-mood', 'idle');
+  });
+
   test('wrong credentials show an alert', async ({ page }) => {
     const created = await page.request.post(
       `${e2eEnv.NEXT_PUBLIC_API_URL}/accounts`,
