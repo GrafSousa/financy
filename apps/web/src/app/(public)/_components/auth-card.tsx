@@ -72,23 +72,8 @@ function AuthCardDivider({ label }: AuthCardDividerProps) {
   );
 }
 
-interface AuthCardFooterProps {
-  children: React.ReactNode;
-}
-
-function AuthCardFooter({ children }: AuthCardFooterProps) {
-  return (
-    <div className='col-span-4 mt-4 flex w-full flex-col items-center gap-8'>
-      <AuthCardDivider label='ou' />
-
-      {children}
-    </div>
-  );
-}
-
 export const AuthCard = {
   Root: AuthCardRoot,
   Header: AuthCardHeader,
   Divider: AuthCardDivider,
-  Footer: AuthCardFooter,
 };
